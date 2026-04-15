@@ -1,14 +1,16 @@
 # Solana Connect Credenza Component
 
-| PC Version | Mobile Version |
-|:----------:|:--------------:|
+|                                                                 PC Version                                                                  |                                                                 Mobile Version                                                                  |
+| :-----------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------: |
 | <img src="https://github.com/BankkRoll/solana-credenza/assets/106103625/204e21d4-910e-40e9-8cc9-a7c3d898942d" alt="PC Version" width="700"> | <img src="https://github.com/BankkRoll/solana-credenza/assets/106103625/69ff78bf-1fcc-4c0a-bc75-d2922f1130c7" alt="Mobile Version" width="200"> |
 
 ## Features
+
 - **Adaptive/Responsive UI**: Adapts between desktop and mobile interfaces using a dialog for desktop and a drawer for mobile, powered by shadcn/ui components.
 - **Seamless Wallet Integration**: Supports a variety of Solana wallets via `@solana/wallet-adapter-react`.
 
 ## Implementation Overview
+
 - The component uses `shadcn/ui`'s Drawer and Dialog components to create a responsive interface that adapts to the user's device.
 - Solana wallet connectivity is facilitated using `@solana/wallet-adapter-react`, managing wallet connections and interactions.
 - The component is designed to automatically select the appropriate UI (drawer or dialog) based on the user's device, leveraging the `useMediaQuery` hook.
@@ -33,6 +35,7 @@ npx shadcn-ui@latest add scroll-area
 This installs the required Solana wallet adapters and shadcn/ui library for dialog, drawer, scroll-area, and button components.
 
 Now we need to build the custom Credenza component. Create a `credenza.tsx` file and copy-paste the content from [credenza.tsx](src/components/ui/credenza.tsx).
+
 <details>
 <summary>Click to show `credenza.tsx`</summary>
 
@@ -190,37 +193,41 @@ export {
   CredenzaFooter,
 };
 ```
+
 </details>
 <br />
 
 Last copy the `useMediaQuery` hook: [use-media-query.tsx](src/components/ui/use-media-query.tsx)
+
 <details>
 <summary>Click to show `use-media-query.tsx`</summary>
 
 ```tsx
-import * as React from "react"
+import * as React from "react";
 
 export function useMediaQuery(query: string) {
-  const [value, setValue] = React.useState(false)
+  const [value, setValue] = React.useState(false);
 
   React.useEffect(() => {
     function onChange(event: MediaQueryListEvent) {
-      setValue(event.matches)
+      setValue(event.matches);
     }
 
-    const result = matchMedia(query)
-    result.addEventListener("change", onChange)
-    setValue(result.matches)
+    const result = matchMedia(query);
+    result.addEventListener("change", onChange);
+    setValue(result.matches);
 
-    return () => result.removeEventListener("change", onChange)
-  }, [query])
+    return () => result.removeEventListener("change", onChange);
+  }, [query]);
 
-  return value
+  return value;
 }
 ```
+
 </details>
 
 ## Usage
+
 First, we need to set up our app to use the Solana wallet provider. The following setup is based on React and Next.js and may vary depending on the specific language libraries and coding frameworks you're using:
 
 ```javascript
@@ -294,62 +301,62 @@ export default function Home() {
 Implement the Credenza component as follows:
 
 ```jsx
-        <Credenza>
-          {!wallet.connected && (
-            <CredenzaTrigger asChild>
-              <Button size="lg" className="text-md rounded-sm p-6">
-                Connect Wallet
-              </Button>
-            </CredenzaTrigger>
-          )}
-          {wallet.connected && <WalletMultiButtonDynamic />}
+<Credenza>
+  {!wallet.connected && (
+    <CredenzaTrigger asChild>
+      <Button size="lg" className="text-md rounded-sm p-6">
+        Connect Wallet
+      </Button>
+    </CredenzaTrigger>
+  )}
+  {wallet.connected && <WalletMultiButtonDynamic />}
 
-          <CredenzaContent className="h-[50svh] max-sm:max-h-[60svh]">
-            <CredenzaHeader className="text-center justify-center items-center">
-              <h2 className="text-2xl font-bold mb-4 text-center">
-                Connect a Wallet on <br /> Solana to Continue
-              </h2>
-            </CredenzaHeader>
+  <CredenzaContent className="h-[50svh] max-sm:max-h-[60svh]">
+    <CredenzaHeader className="text-center justify-center items-center">
+      <h2 className="text-2xl font-bold mb-4 text-center">
+        Connect a Wallet on <br /> Solana to Continue
+      </h2>
+    </CredenzaHeader>
 
-            <CredenzaBody className="overflow-y-auto">
-              {wallets.map((wallet) => (
-                <CredenzaClose
-                  key={wallet.adapter.name}
-                  className="flex items-center justify-between p-3 hover:bg-gray-800 rounded cursor-pointer w-full"
-                >
-                  <div
-                    className="flex justify-between items-center w-full"
-                    onClick={() => {
-                      select(wallet.adapter.name);
-                    }}
-                  >
-                    <div className="flex items-center">
-                      <img
-                        className="w-6 h-6 mr-2"
-                        src={wallet.adapter.icon}
-                        alt={wallet.adapter.name}
-                      />
-                      <span className="text-white">{wallet.adapter.name}</span>
-                    </div>
-                    {wallet.readyState === "Installed" && (
-                      <div className="flex justify-end">
-                        <span className="text-sm text-gray-400">Detected</span>
-                      </div>
-                    )}
-                  </div>
-                </CredenzaClose>
-              ))}
-            </CredenzaBody>
-
-            <CredenzaFooter className="text-center">
+    <CredenzaBody className="overflow-y-auto">
+      {wallets.map((wallet) => (
+        <CredenzaClose
+          key={wallet.adapter.name}
+          className="flex items-center justify-between p-3 hover:bg-gray-800 rounded cursor-pointer w-full"
+        >
+          <div
+            className="flex justify-between items-center w-full"
+            onClick={() => {
+              select(wallet.adapter.name);
+            }}
+          >
+            <div className="flex items-center">
               <img
-                src="https://solana.com/_next/static/media/solanaLogo.74d35f7a.svg"
-                alt="Solana Logo"
-                className="w-full h-3"
+                className="w-6 h-6 mr-2"
+                src={wallet.adapter.icon}
+                alt={wallet.adapter.name}
               />
-            </CredenzaFooter>
-          </CredenzaContent>
-        </Credenza>
+              <span className="text-white">{wallet.adapter.name}</span>
+            </div>
+            {wallet.readyState === "Installed" && (
+              <div className="flex justify-end">
+                <span className="text-sm text-gray-400">Detected</span>
+              </div>
+            )}
+          </div>
+        </CredenzaClose>
+      ))}
+    </CredenzaBody>
+
+    <CredenzaFooter className="text-center">
+      <img
+        src="https://solana.com/_next/static/media/solanaLogo.74d35f7a.svg"
+        alt="Solana Logo"
+        className="w-full h-3"
+      />
+    </CredenzaFooter>
+  </CredenzaContent>
+</Credenza>
 ```
 
 ## Credits
