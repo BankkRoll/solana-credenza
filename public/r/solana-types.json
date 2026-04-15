@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "solana-types",
+  "title": "Solana Types",
+  "description": "Shared TypeScript types for Solana wallet integration including Wallet, ConnectionStatus, WalletContextValue, and configuration interfaces.",
+  "files": [
+    {
+      "path": "registry/shared/types/index.ts",
+      "content": "export interface Wallet {\n  readonly id: string;\n  readonly name: string;\n  readonly icon: string;\n  readonly installed?: boolean;\n  readonly downloadUrl?: string;\n}\n\nexport type ConnectionStatus =\n  | \"disconnected\"\n  | \"connecting\"\n  | \"connected\"\n  | \"error\";\n\nexport interface WalletBalance {\n  readonly sol: number;\n  readonly lamports: bigint;\n  readonly formatted: string;\n  readonly isLoading: boolean;\n  refetch: () => Promise<void>;\n}\n\nexport interface WalletContextValue {\n  readonly wallets: readonly Wallet[];\n  readonly selectedWallet: Wallet | null;\n  readonly status: ConnectionStatus;\n  readonly connecting: boolean;\n  readonly connected: boolean;\n  readonly disconnecting: boolean;\n  readonly publicKey: string | null;\n\n  // Connected wallet info\n  readonly walletName: string | null;\n  readonly walletIcon: string | null;\n  readonly formattedAddress: string;\n  copyAddress: () => Promise<{ success: boolean }>;\n  readonly copied: boolean;\n\n  // Balance\n  readonly balance: WalletBalance | null;\n\n  // Actions\n  connect: (wallet: Wallet) => Promise<void>;\n  disconnect: () => Promise<void>;\n  select: (wallet: Wallet) => void;\n}\n\nexport interface CredenzaProps {\n  open?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  children: React.ReactNode;\n}\n\nexport interface CredenzaContentProps {\n  className?: string;\n  children: React.ReactNode;\n}\n\nexport const DESKTOP_BREAKPOINT = \"(min-width: 768px)\";\n",
+      "type": "registry:lib",
+      "target": "lib/solana/types.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

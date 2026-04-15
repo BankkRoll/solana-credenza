@@ -1,0 +1,133 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "solana-credenza",
+  "homepage": "https://solana-credenza.dev",
+  "items": [
+    {
+      "name": "solana-types",
+      "type": "registry:lib",
+      "title": "Solana Types",
+      "description": "Shared TypeScript types for Solana wallet integration including Wallet, ConnectionStatus, WalletContextValue, and configuration interfaces.",
+      "files": [
+        {
+          "path": "registry/shared/types/index.ts",
+          "type": "registry:lib",
+          "target": "lib/solana/types.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-media-query",
+      "type": "registry:hook",
+      "title": "useMediaQuery",
+      "description": "React hook for responsive behavior detection. Returns boolean for media query match state with SSR support.",
+      "files": [
+        {
+          "path": "registry/shared/hooks/use-media-query.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-media-query.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-wallet",
+      "type": "registry:hook",
+      "title": "useWallet",
+      "description": "React hook and context for Solana wallet state management. Provides connect, disconnect, and wallet selection functionality.",
+      "registryDependencies": ["solana-types"],
+      "files": [
+        {
+          "path": "registry/shared/hooks/use-wallet.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-wallet.ts"
+        }
+      ]
+    },
+    {
+      "name": "credenza-radix",
+      "type": "registry:block",
+      "title": "Credenza (Radix UI)",
+      "description": "Complete Solana wallet connection component with responsive Credenza modal (Dialog on desktop, Drawer on mobile), wallet detection, connection state management, and public key display. Built with Radix UI primitives.",
+      "author": "solana-credenza <https://github.com/solana-credenza>",
+      "categories": ["wallet", "solana", "web3", "modal", "responsive", "radix"],
+      "dependencies": [
+        "@solana/kit@^6.8.0",
+        "@solana/connector@^0.2.4",
+        "vaul@^1.1.2"
+      ],
+      "registryDependencies": [
+        "button",
+        "scroll-area",
+        "dialog",
+        "drawer",
+        "use-media-query",
+        "use-wallet",
+        "solana-types"
+      ],
+      "files": [
+        {
+          "path": "registry/radix/credenza/credenza.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/credenza.tsx"
+        },
+        {
+          "path": "registry/radix/credenza/wallet-connect.tsx",
+          "type": "registry:ui",
+          "target": "components/solana/wallet-connect.tsx"
+        },
+        {
+          "path": "registry/radix/credenza/wallet-provider.tsx",
+          "type": "registry:component",
+          "target": "components/solana/wallet-provider.tsx"
+        },
+        {
+          "path": "registry/radix/credenza/wallet-button.tsx",
+          "type": "registry:ui",
+          "target": "components/solana/wallet-button.tsx"
+        }
+      ],
+      "docs": "## Usage\n\nWrap your app with WalletProvider and use WalletConnect:\n\n```tsx\nimport { WalletProvider } from \"@/components/solana/wallet-provider\";\nimport { WalletConnect } from \"@/components/solana/wallet-connect\";\n\nexport default function App({ children }) {\n  return (\n    <WalletProvider cluster=\"devnet\">\n      <WalletConnect />\n      {children}\n    </WalletProvider>\n  );\n}\n```"
+    },
+    {
+      "name": "credenza-base",
+      "type": "registry:block",
+      "title": "Credenza (Base UI)",
+      "description": "Complete Solana wallet connection component with responsive Credenza modal (Dialog on desktop, Drawer on mobile), wallet detection, connection state management, and public key display. Built with Base UI primitives.",
+      "author": "solana-credenza <https://github.com/solana-credenza>",
+      "categories": ["wallet", "solana", "web3", "modal", "responsive", "base-ui"],
+      "dependencies": [
+        "@solana/kit@^6.8.0",
+        "@solana/connector@^0.2.4",
+        "@base-ui/react@^1.4.0"
+      ],
+      "registryDependencies": [
+        "use-media-query",
+        "use-wallet",
+        "solana-types"
+      ],
+      "files": [
+        {
+          "path": "registry/base/credenza/credenza.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/credenza.tsx"
+        },
+        {
+          "path": "registry/base/credenza/wallet-connect.tsx",
+          "type": "registry:ui",
+          "target": "components/solana/wallet-connect.tsx"
+        },
+        {
+          "path": "registry/base/credenza/wallet-provider.tsx",
+          "type": "registry:component",
+          "target": "components/solana/wallet-provider.tsx"
+        },
+        {
+          "path": "registry/base/credenza/wallet-button.tsx",
+          "type": "registry:ui",
+          "target": "components/solana/wallet-button.tsx"
+        }
+      ],
+      "docs": "## Usage\n\nWrap your app with WalletProvider and use WalletConnect:\n\n```tsx\nimport { WalletProvider } from \"@/components/solana/wallet-provider\";\nimport { WalletConnect } from \"@/components/solana/wallet-connect\";\n\nexport default function App({ children }) {\n  return (\n    <WalletProvider cluster=\"devnet\">\n      <WalletConnect />\n      {children}\n    </WalletProvider>\n  );\n}\n```"
+    }
+  ]
+}
